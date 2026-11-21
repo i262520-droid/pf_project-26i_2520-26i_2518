@@ -37,3 +37,27 @@ for(int i=0; i<43; i++){
       for(int i=0; i<50; i++){
       cout<< endl;}
         }
+        void trimWhitespace(char* str){
+
+      if(str==NULL)
+      return;
+        int start=0;
+        while(str[start]== ' '){
+          start++;
+        }
+        int len=0;
+      while(str[len]!= '\0'){
+
+        len++;
+      }
+      int end= len-1;
+      while(end>=start && str[end]==' '){
+      end--;}
+
+      int j=0;
+      for(int i=start; i<=end; i++){
+        str[j]=str[i];
+        j=j+1;}
+        str[j] = '\0';
+      
+    }
