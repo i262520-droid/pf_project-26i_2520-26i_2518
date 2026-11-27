@@ -34,15 +34,32 @@ for(int i=0; i<43; i++){
   cout<<endl;
 }
   void clearScreen(){
-      for(int i=0; i<50; i++){
-      cout<< endl;}
+      for(int i=0; i<50; i++)
+      {
+      cout<< endl;
+    }
+        }
+        bool isSpaceChar(char c)
+        {
+          if(c==' ')
+            return true;
+          else if(c=='\r')
+            return true;
+          else if(c=='\t')
+            return true;
+          else if(c=='\n')
+            return true;
+          else 
+            return false;
+
         }
         void trimWhitespace(char* str){
 
       if(str==NULL)
       return;
         int start=0;
-        while(str[start]== ' '){
+        while(isSpaceChar(str[start]))
+        {
           start++;
         }
         int len=0;
@@ -51,11 +68,14 @@ for(int i=0; i<43; i++){
         len++;
       }
       int end= len-1;
-      while(end>=start && str[end]==' '){
-      end--;}
+      while(end>=start && isSpaceChar(str[end]))
+      {
+      end--;
+    }
 
       int j=0;
-      for(int i=start; i<=end; i++){
+      for(int i=start; i<=end; i++)
+      {
         str[j]=str[i];
         j=j+1;}
         str[j] = '\0';
