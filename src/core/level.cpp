@@ -20,6 +20,8 @@ bool loadInitialState(const char *filename,
     playerRoom = 1;
     for (int n = 0; n < NUM_OBJECTIVES; n++)
         objectives[n] = false;
+    for(int slotNumber = 0; slotNumber < MAX_INVENTORY_CAPACITY; slotNumber++)
+          inventory[slotNumber] = ENT_NONE;
     while (fin.getline(line, MAX_LINE_LEN))
     {
         int colon = -1;
@@ -163,7 +165,49 @@ bool validateStartingRoom(int startFloor, int startRoom,
                               return false;
                            return true;
                     }
-                            
+                        
+    const char* getEntityName(char entitySymbol)
+    {
+        switch(entitySymbol){
+            case ENT_NONE:
+            return "' '";
+        case ENT_MASTER_KEY:
+           return "Master Key";
+         case ENT_ENERGY_PACK:
+           return "Energy pack";
+            case ENT_EMERGENCY_TOOLKIT:
+           return "Emergency Toolkit";
+            case ENT_CLUE_4:
+           return "Clue Digit 4";
+            case ENT_FUSE:
+           return "Fuse";
+            case ENT_CAT:
+           return "Stranded Cat";
+            case ENT_CONTROL_PANEL:
+           return "Control Panel Terminal";
+            case ENT_LIFT_PASS:
+           return "Lift Pass";
+            case ENT_PASSENGER:
+           return "Stranded Passenger";
+             case ENT_MEDICAL_KIT:
+           return "Medical Kit";
+            case ENT_EMERGENCY_CARD:
+           return  "Emergency Access Card";
+           case ENT_CLUE_2:
+           return "Clue Digit 2";
+           case ENT_CLUE_7:
+           return "Clue Digit 7";
+           case ENT_CABINET_TRAIN_KEY:
+           return "Cabinet/Train Key";
+           case ENT_CAT_CARRIER:
+           return "Cat Carrier";
+           case ENT_OBSERVATION_TOKEN:
+           return "Observation Token";
+        default:
+        return "unknown";
+    }
+
+    }                
 
 
 

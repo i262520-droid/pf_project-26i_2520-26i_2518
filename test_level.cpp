@@ -11,5 +11,17 @@ bool ok = loadInitialState("data/initial-state.txt",
 cout<<e<<" "<< t<< " "<< s << endl;   
 cout<<f<<" " << r << " " << invCount <<" " << trips << endl;
 cout << "result: " << ok << endl;
+int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR] = {0};
+char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1] = {0};
+char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM] = {0};
+bool ok2 =loadBuildingMap("data/building.txt", horizontalConn, roomEntities, entityCounts);
+cout<<"map result:" << ok2 << endl;
+
+for(int floorSlots =0; floorSlots < NUM_FLOORS; floorSlots ++){
+cout<<"Floor "<< (floorSlots + 1) << " ";
+cout<< horizontalConn[floorSlots][0] << " ";
+cout<< horizontalConn[floorSlots][1] << " ";
+cout<< horizontalConn[floorSlots][2] << endl;
+}
 return 0;
 }
