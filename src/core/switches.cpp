@@ -28,7 +28,7 @@ bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergenc
   return false;
 }
 // floor3 is locked and can only be opened if we have a master key
-bool unlockFloor3Door(const char inventory[MaAX_INVENTORY_CAPACITY],int inventoryCount)
+bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount)
   return hasItem(inventory, inventoryCount, ENT_MASTER_KEY)
 // if the player has fuse in his bag this puts the fuse into the control panel 
 // and when the fuse leaves the bag and palyer earns points because of this
