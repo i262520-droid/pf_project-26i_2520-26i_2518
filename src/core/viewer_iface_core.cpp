@@ -3,7 +3,7 @@
 #include "level.h" 
 #include <iostream>
 using namespace std;
-
+//show player location, stats, and held items on screen
 void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score,
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                      int emergencyTripsLeft)
@@ -21,46 +21,46 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
     }
     else
     {
+        //print each items name in inventory
         for(int i = 0; i < inventoryCount; i++)
         {
-            cout<< getEntityName(inventory[i]);
-            if(i < inventoryCount - 1)
-                cout<< ", ";
+          cout<< getEntityName(inventory[i]);
+          if(i < inventoryCount - 1)
+            cout<< ", ";
         }
     }
     cout<< endl;
 }
-   
-
+//print room label and check if floor and room numbers are valid
    void renderRoomDetails(int floor, int room,
                        const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                        int entityCount)
 {
     if(floor < 1|| floor > NUM_FLOORS|| room < 1 || room > ROOMS_PER_FLOOR)
     {
-        cout << "Invalid room." << endl;
-        return;
+      cout << "Invalid room." << endl;
+      return;
     }
-
+//prints which floor and room the player is looking at
     cout << "Room F" << floor << "-R" << room << endl;
-
     if(entityCount == 0)
     {
         cout << "Nothing here." << endl;
         return;
     }
-
+//prints each items symboland name in this room
     for(int i = 0; i < entityCount; i++)
     {
         char e = roomEntities[floor - 1][room - 1][i];
         cout << " " << e << " : " << getEntityName(e) << endl;
     }
 }
+//draw simple building map showing where player p is
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
-    for(int f=NUM_FLOORS; f>=1; f--)
+    for(int f=NUM_FLOORS; f>=1; f--)         //top to 1
     {
-        for(int r=1; r<=ROOMS_PER_FLOOR; r++)
+        for(int r=1; r<=ROOMS_PER_FLOOR; r++)           //1 to 4
         {
             if (f == playerFloor && r == playerRoom)
               cout << "[P]";
@@ -70,9 +70,10 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
               cout << endl;
     }
 }
-
+//prints all 16 goals
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
+
    const char* names[NUM_OBJECTIVES] = {
     "Master Key", "Clue 4", "Clue 2", "Clue 7",
     "Cabinet Unlocked", "Train Key", "Fuse Collected", "Fuse Installed",
