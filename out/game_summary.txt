@@ -1,0 +1,25 @@
+THE LAST TRAIN - FINAL SESSION REPORT
+RESULT: VICTORY
+FINAL SCORE: 480
+REMAINING ENERGY: 14
+REMAINING TIME: 7
+
+OBJECTIVE CHECKLIST:
+  [x] Master Key collected
+  [x] Clue digit 4 found
+  [x] Clue digit 2 found
+  [x] Clue digit 7 found
+  [x] Cabinet unlocked
+  [x] Train Key acquired
+  [ ] Fuse collected
+  [ ] Fuse installed
+  [ ] Lift Pass collected
+  [ ] Lift 2 active
+  [x] Passenger rescued
+  [x] Cat Carrier collected
+  [x] Cat secured
+  [x] Train prepared
+  [x] Mission won
+  [ ] Mission failed
+
+SESSION AUDIT: 11 of 16 flags set
