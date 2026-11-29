@@ -1,28 +1,9 @@
-# The Last Train - Programming Fundamentals Project (Procedural / No Structs)
-
-CS-1002: Programming Fundamentals (AI & DS)
-
-## Architecture Overview
-This project strictly follows primitive procedural programming concepts:
-- **No Structs / No OOP**: All variables, game statuses, inventory, and building rooms are stored in primitive types (`int`, `char`, `bool`) and multi-dimensional parallel arrays.
-- `include/`: Modular C++ header definitions (`config.h`, `state.h`, `level.h`, `simulator.h`, `physics.h`, `switches.h`, `logger.h`, `util.h`, `viewer_iface.h`).
-- `src/core/`: Modular implementation files.
-- `data/`: Building map (`building.txt`) and configuration (`initial-state.txt`).
-- `out/`: Runtime save states (`savegame.txt`) and session summary reports (`game_summary.txt`).
-- `docs/`: Blueprint diagrams (`Project_Diagram.jpg`) and documentation.
-
-## Build Instructions (g++ C++17)
-```bash
-g++ -std=c++17 -Wall -Wextra -Iinclude src/core/*.cpp -o last_train
-./last_train
-```
-
 # The Last Train: CS-1002 Programming Fundamentals Project
 
 **Course:** CS-1002 Programming Fundamentals (AI & DS)
 **Team:** Aysha Zia (26i-2520), Shafaq Naveed (26i-2518)
 **Release tag:** `v1.0.26i-2520`
-**Repository:** [GitHub link] (repository name: `PF-Project-TheLastTrain-26i-2520-26i-2518`)
+**Repository:** https://github.com/i262520-droid/pf_project-26i_2520-26i_2518
 
 ## 1. About the project
 
@@ -35,6 +16,8 @@ The Last Train is a deterministic, text-based rescue game written in C++ with no
 
 Given the same initial state and the same sequence of commands, the game always produces the same resources, states and output files.
 
+This project strictly follows primitive procedural programming concepts: no structs and no classes. All variables, game statuses, inventory, and building rooms are stored in primitive types (`int`, `char`, `bool`) and multi-dimensional parallel arrays.
+
 ## 2. Project structure
 
 ```
@@ -42,7 +25,7 @@ include/      config.h, state.h, level.h, simulator.h, physics.h,
               switches.h, logger.h, util.h, viewer_iface.h
 src/core/     main_core.cpp, level.cpp, simulator.cpp, physics.cpp,
               switches.cpp, logger.cpp, util.cpp, viewer_iface_core.cpp
-data/         building.txt, initial-state.txt, input test files
+data/         building.txt, initial-state.txt, test_win.txt, test_defeat.txt
 out/          savegame.txt, game_summary.txt (sample completed run)
 docs/         Project_Diagram.jpg, Flowchart.png, ConsoleUI.png
 ```
@@ -74,13 +57,6 @@ g++ -std=c++17 -Wall -Wextra -Iinclude src/core/*.cpp -o last_train
 
 The project compiles without warnings with these flags.
 
-Optional, using CMake:
-
-```bash
-cmake -S . -B build
-cmake --build build
-```
-
 ## 4. Run
 
 Run the program from the project root so the relative paths (`./data/...`, `./out/...`) resolve:
@@ -93,7 +69,22 @@ On Windows (MinGW or similar): `last_train.exe`.
 
 ### Commands
 
-[List the commands your game accepts here, with one line each, for example the move, inspect, collect, use, save and quit commands and their exact spelling.]
+The game reads one command per line (the first thing it asks for is the starting room, typed as `floor room`, for example `1 1`, or `load` to continue a saved game).
+
+| Command | What it does | Example |
+|---|---|---|
+| `move <floor> <room>` | Go to a connected room | `move 2 1` |
+| `inspect` | Search the room and show what is in it | `inspect` |
+| `collect <item>` | Pick up an item by its symbol | `collect <` |
+| `use <item>` | Use an item you are carrying | `use *` |
+| `unlock <code>` | Open the cabinet with the 3-digit code | `unlock 427` |
+| `map` | Show the building map | `map` |
+| `goals` | Show the objectives checklist | `goals` |
+| `save` / `load` | Save or load the game | `save` |
+| `help` | Show the command list | `help` |
+| `quit` | Save the game and leave | `quit` |
+
+An unknown or invalid command prints a message and costs no Energy or Time.
 
 ## 5. Game rules summary
 
@@ -173,6 +164,13 @@ Completed N of 16
 
 The 16 objectives, in order: Master Key, Clue 4, Clue 2, Clue 7, Cabinet Unlocked, Train Key, Fuse Collected, Fuse Installed, Lift Pass, Lift 2 Active, Passenger Rescued, Cat Carrier, Cat Secured, Train Prepared, Mission Won, Mission Failed.
 
+### Test input files (`data/`)
+
+Each file has the starting room on the first line, then one command per line. Feed one to the game with `./last_train < data/test_win.txt`.
+
+- `test_win.txt`: a full walkthrough that collects the required items, unlocks the cabinet, and boards the train — ends in VICTORY. It is the run used for the sample files in `out/`.
+- `test_defeat.txt`: repeatedly moves between F1-R1 and F1-R2 until Energy or Time reaches 0 — ends in DEFEAT, demonstrating the resource-exhaustion failure condition.
+
 ## 7. Design and memory safety
 
 - Only primitive types and fixed-size arrays are used (`int`, `char`, `bool`, multi-dimensional parallel arrays). No structs and no classes.
@@ -187,12 +185,12 @@ Run the same command sequence twice from the same initial state and compare the 
 
 ```bash
 # Run 1
-./last_train < data/[your_input_file].txt
+./last_train < data/test_win.txt
 cp out/savegame.txt out/run1_save.txt
 cp out/game_summary.txt out/run1_summary.txt
 
 # Run 2 (same input, same initial state)
-./last_train < data/[your_input_file].txt
+./last_train < data/test_win.txt
 
 # Compare: no output from diff means the files are identical
 diff out/run1_save.txt out/savegame.txt
@@ -210,4 +208,4 @@ Identical results are expected because the game uses no random numbers and no cl
 
 ## 10. Sample run
 
-A completed sample run is committed in `out/` (`savegame.txt` and `game_summary.txt`).
+A completed sample run is committed in `out/` (`savegame.txt` and `game_summary.txt`), produced by `data/test_win.txt`.
