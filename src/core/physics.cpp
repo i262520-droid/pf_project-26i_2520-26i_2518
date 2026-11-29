@@ -1,6 +1,7 @@
 #include "physics.h"
 #include "util.h"
 #include "switches.h"
+
 const char CONN_STAIRS = 'S';
 const char CONN_LIFT1 = '1';
 const char CONN_LIFT2 = '2';
