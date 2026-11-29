@@ -50,7 +50,7 @@ for(int i = 0; i < 43; i++)
       }
    }
    //returns true if c is a space,'\r',tab,'\n'
-        bool isSpaceChar(char c)
+        static bool isSpaceChar(char c)
         {
           if(c == ' ')
             return true;

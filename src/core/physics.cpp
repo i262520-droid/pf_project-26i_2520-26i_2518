@@ -1,14 +1,15 @@
 #include "physics.h"
 #include "util.h"
+#include "switches.h"
 const char CONN_STAIRS = 'S';
 const char CONN_LIFT1 = '1';
 const char CONN_LIFT2 = '2';
 // the floor or room the player entered really exist or not
 static bool isRoomInsideBuilding(int floor, int room)
 {
-  if(floor < 1 || floor > NUM_FLOOR)
+  if(floor < 1 || floor > NUM_FLOORS)
     return false;
-  if(room < 1 || room > NUM_PER_ROOM)
+  if(room < 1 || room > ROOMS_PER_FLOOR)
     return false;
   return true;
 }

@@ -41,6 +41,14 @@ bool loadInitialState(const char *filename,
         //skip lines with no ':'
         if(colon == -1)
             continue;
+        int count = 0;
+        while (line[colon + 1 + count] != '\0')
+        {
+           count++;
+         }
+
+if ( colon >= MAX_NAME_LEN * 2 || count >= MAX_NAME_LEN * 2 )
+    continue;
             //copy text before the ':' into key
         for(int i = 0; i < colon; i++)
             key[i] = line[i];
@@ -57,14 +65,22 @@ bool loadInitialState(const char *filename,
         value[j] = '\0';
         //remove spaces and hidden 'backslash r'
         trimWhitespace(value);
+        bool isNumber = (value[0] != '\0');
         int num = 0;
         for(int k = 0; value[k] != '\0'; k++)
+        {
+           if (value[k] < '0' || value[k] > '9' || num > 1000000)
+           {
+              isNumber = false;
+              break;
+           }
             num = num * 10 + (value[k] - '0');
-        if(stringEquals(key, "INITIAL_ENERGY"))
-            energy = num;
-        else if(stringEquals(key, "INITIAL_TIME"))
-            time = num;
-        else if(stringEquals(key, "INITIAL_SCORE"))
+        }
+        if(stringEquals(key, "INITIAL_ENERGY") && isNumber)
+            energy = clampInt(num, 0, MAX_ENERGY);
+        else if(stringEquals(key, "INITIAL_TIME") && isNumber)
+            time = clampInt(num, 0, MAX_TIME);
+        else if(stringEquals(key, "INITIAL_SCORE") && isNumber)
             score = num;
         else if(stringEquals(key, "PASSENGER_RESCUED"))
             objectives[OBJ_PASSENGER_RESCUED] = stringEquals(value, "YES");

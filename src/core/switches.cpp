@@ -1,5 +1,6 @@
 #include "switches.h"
 #include "util.h"
+#include "physics.h"
 
 // lift1 only works for floor 1 or 2 and it is always working
 bool canUseLift1(int fromFloor, int toFloor)
@@ -23,13 +24,13 @@ bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergenc
     return false;
   if(lift2Operational)   //it is repaired so it works normally
     return true;
-  if(!lift2Operationl)   //it is not repaired so emergency trips left needed
+  if(emergencyTripsLeft > 0)   //it is not repaired so emergency trips left needed
     return true;    
   return false;
 }
 // floor3 is locked and can only be opened if we have a master key
-bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount)
-  return hasItem(inventory, inventoryCount, ENT_MASTER_KEY)
+bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount){
+  return hasItem(inventory, inventoryCount, ENT_MASTER_KEY);}
 // if the player has fuse in his bag this puts the fuse into the control panel 
 // and when the fuse leaves the bag and palyer earns points because of this
 // and the simulator checks whether we are at the floor3 room4 where the control panel is
