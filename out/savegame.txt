@@ -1,26 +1,29 @@
-1 2
-94 45 0
-0
-0
-
-0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
-0 
-1 < 
-0 
-1 ) 
-0 
-0 
-1 \ 
-0 
-0 
-2 4 * 
-1 ~ 
-2 ; ( 
-1 ! 
-2 % $ 
-1 2 
-0 
-2 7 ^ 
-0 
-1 @ 
-1 & 
+PLAYER_POSITION: floor 5 room 4
+ENERGY: 84
+TIME: 39
+SCORE: 100
+EMERGENCY_TRIPS_LEFT: 3
+INVENTORY_COUNT: 2
+INVENTORY_ITEMS: $ @
+OBJECTIVE_FLAGS (16): 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0
+ROOM_CONTENTS (floor room count items):
+  F1-R1 0:
+  F1-R2 1: <
+  F1-R3 0:
+  F1-R4 2: ) )
+  F2-R1 0:
+  F2-R2 0:
+  F2-R3 1: \
+  F2-R4 0:
+  F3-R1 0:
+  F3-R2 2: 4 *
+  F3-R3 1: ~
+  F3-R4 2: ; (
+  F4-R1 1: !
+  F4-R2 0:
+  F4-R3 1: 2
+  F4-R4 0:
+  F5-R1 2: 7 ^
+  F5-R2 0:
+  F5-R3 0:
+  F5-R4 1: &
