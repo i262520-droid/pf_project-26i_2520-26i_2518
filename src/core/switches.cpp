@@ -1,7 +1,6 @@
 #include "switches.h"
 #include "util.h"
 #include "physics.h"
-
 // lift1 only works for floor 1 or 2 and it is always working
 bool canUseLift1(int fromFloor, int toFloor)
 {
